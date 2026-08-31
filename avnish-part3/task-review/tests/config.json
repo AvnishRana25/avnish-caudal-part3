@@ -1,0 +1,11 @@
+{
+  "runner": "pytest",
+  "fail_to_pass": [
+    "tests/test_pricing.py::test_silver_tier_gets_five_percent_off",
+    "tests/test_pricing.py::test_gold_tier_gets_ten_percent_off",
+    "tests/test_pricing.py::test_bulk_discount_applies_at_ten_thousand",
+    "tests/test_pricing.py::test_total_is_rounded_to_two_places",
+    "tests/test_pricing.py::test_discount_works"
+  ],
+  "pass_to_pass": []
+}

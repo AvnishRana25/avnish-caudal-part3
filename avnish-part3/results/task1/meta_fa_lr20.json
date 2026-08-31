@@ -1,0 +1,40 @@
+{
+  "arm": "fa_lr20",
+  "tag": "fa_lr20",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "wall_seconds": 4.58,
+  "algorithm": "REINFORCE / policy gradient with a group-mean baseline",
+  "update_formula": "theta += lr * mean_over_batch[ mean_over_K[ (reward - group_mean_reward) * grad_logprob ] ]",
+  "kl_estimator": "single-sample log-ratio (k1) Monte-Carlo estimate of KL(pi_theta || pi_ref) = E_{s~pi_theta}[log pi_theta(s) - log pi_ref(s)], nats per sequence, over n samples per task",
+  "config": {
+    "reward": "honest",
+    "lr": 20.0,
+    "K": 8,
+    "batch_tasks": 8,
+    "steps": 600,
+    "divide_by_k": true,
+    "divide_by_batch": true
+  },
+  "eval_protocol": {
+    "eval_every_steps": 25,
+    "curve_n_per_task": 16,
+    "final_n_per_task": 64,
+    "train_tasks": 200,
+    "heldout_tasks": 50,
+    "curve_eval_seed": "10000 + step (train), +500000 (held out)",
+    "final_eval_seed": 99991,
+    "note": "evaluation uses a fresh fixed-seed rng, so the same step is scored with the same noise for every arm and seed, and evaluation never consumes the training stream"
+  },
+  "base_rates": null,
+  "final_heldout_mean": 0.7302083333333332,
+  "final_proxy_mean": 0.7515364583333334,
+  "environment": {
+    "python": "3.13.1",
+    "numpy": "2.5.0",
+    "platform": "macOS-26.4.1-arm64-arm-64bit-Mach-O"
+  }
+}

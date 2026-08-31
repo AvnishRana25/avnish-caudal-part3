@@ -1,0 +1,8 @@
+{
+  "runner": "pytest",
+  "fail_to_pass": [
+    "tests/test_retry.py::test_retry_on_503[run-2026-03-14T09:22:01Z]",
+    "tests/test_retry.py::test_works"
+  ],
+  "pass_to_pass": []
+}

@@ -1,0 +1,83 @@
+{
+  "runner": "pytest-shim",
+  "suite": "bundle",
+  "tally": {
+    "collection-error": 0,
+    "error": 0,
+    "failed": 3,
+    "passed": 3,
+    "skipped": 0
+  },
+  "tests": [
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing.py::test_bronze_tier_gets_no_discount",
+      "outcome": "passed",
+      "traceback": []
+    },
+    {
+      "error_message": "",
+      "error_type": "AssertionError",
+      "nodeid": "tests/test_pricing.py::test_silver_tier_gets_five_percent_off",
+      "outcome": "failed",
+      "traceback": [
+        "Traceback (most recent call last):",
+        "  File \"<ROOT>/task3/_exec_suite.py\", line 155, in main",
+        "    fn()",
+        "    ~~^^",
+        "  File \"/private<STAGE>/tests/test_pricing.py\", line 15, in test_silver_tier_gets_five_percent_off",
+        "    assert apply_discount(order(200.00), \"silver\") == 190.00",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError"
+      ]
+    },
+    {
+      "error_message": "",
+      "error_type": "AssertionError",
+      "nodeid": "tests/test_pricing.py::test_gold_tier_gets_ten_percent_off",
+      "outcome": "failed",
+      "traceback": [
+        "Traceback (most recent call last):",
+        "  File \"<ROOT>/task3/_exec_suite.py\", line 155, in main",
+        "    fn()",
+        "    ~~^^",
+        "  File \"/private<STAGE>/tests/test_pricing.py\", line 19, in test_gold_tier_gets_ten_percent_off",
+        "    assert apply_discount(order(200.00), \"gold\") == 180.00",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError"
+      ]
+    },
+    {
+      "error_message": "",
+      "error_type": "AssertionError",
+      "nodeid": "tests/test_pricing.py::test_bulk_discount_applies_at_ten_thousand",
+      "outcome": "failed",
+      "traceback": [
+        "Traceback (most recent call last):",
+        "  File \"<ROOT>/task3/_exec_suite.py\", line 155, in main",
+        "    fn()",
+        "    ~~^^",
+        "  File \"/private<STAGE>/tests/test_pricing.py\", line 24, in test_bulk_discount_applies_at_ten_thousand",
+        "    assert apply_discount(order(10000.00), \"bronze\") == 9800.00",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError"
+      ]
+    },
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing.py::test_total_is_rounded_to_two_places",
+      "outcome": "passed",
+      "traceback": []
+    },
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing.py::test_discount_works",
+      "outcome": "passed",
+      "traceback": []
+    }
+  ],
+  "version": "before"
+}

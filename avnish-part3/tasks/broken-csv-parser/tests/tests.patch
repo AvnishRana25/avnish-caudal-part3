@@ -1,0 +1,21 @@
+--- /dev/null
++++ b/tests/test_csv.py
+@@
++import random
++from hypothesis import given, strategies as st
++from fastcsv import read_rows, MalformedRow
++
++def test_quoted_field_with_comma():
++    assert read_rows('a,"b,c",d\n') == [["a", "b,c", "d"]]
++
++def test_basic():
++    rows = read_rows('x,y\n')
++    assert isinstance(rows, list)
++
++@given(st.lists(st.text()))
++def test_roundtrip_property(fields):
++    assert read_rows(",".join(fields) + "\n") is not None
++
++def test_random_sample_rows():
++    row = random.choice(["a,b\n", 'a,"b,c"\n'])
++    assert len(read_rows(row)) == 1

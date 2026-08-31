@@ -1,0 +1,46 @@
+$ ./run.sh before   [re-implemented: stage under $TMPDIR, runner task3/_exec_suite.py]
+suite=replacement  version=before  stage=<STAGE>  PYTHONPATH=<STAGE>
+PASS          tests/test_pricing_spec.py::test_subtotal_multiplies_price_by_quantity
+PASS          tests/test_pricing_spec.py::test_subtotal_sums_every_line_item_in_the_order
+PASS          tests/test_pricing_spec.py::test_an_order_with_no_items_totals_zero
+PASS          tests/test_pricing_spec.py::test_bronze_tier_receives_no_discount
+FAIL          tests/test_pricing_spec.py::test_silver_tier_receives_five_percent_off
+              expected 190.00, got 200.0
+FAIL          tests/test_pricing_spec.py::test_gold_tier_receives_ten_percent_off
+              expected 180.00, got 200.0
+FAIL          tests/test_pricing_spec.py::test_amount_above_the_bulk_threshold_receives_a_further_two_percent_off
+              expected 11760.00, got 12000.0
+PASS          tests/test_pricing_spec.py::test_amount_exactly_at_the_bulk_threshold_does_not_qualify
+FAIL          tests/test_pricing_spec.py::test_amount_one_cent_above_the_bulk_threshold_qualifies
+              expected 9800.01, got 10000.01
+PASS          tests/test_pricing_spec.py::test_amount_one_cent_below_the_bulk_threshold_does_not_qualify
+FAIL          tests/test_pricing_spec.py::test_bulk_threshold_is_measured_after_the_tier_discount
+              expected 9900.00, got 11000.0
+FAIL          tests/test_pricing_spec.py::test_bulk_discount_is_taken_from_the_post_tier_amount_not_the_subtotal
+              expected 9868.60, got 10600.0
+FAIL          tests/test_pricing_spec.py::test_credit_is_subtracted_after_the_tier_discount
+              expected 150.00, got 200.0
+FAIL          tests/test_pricing_spec.py::test_credit_is_subtracted_after_the_bulk_discount
+              expected 11000.00, got 12000.0
+FAIL          tests/test_pricing_spec.py::test_credit_larger_than_the_total_returns_zero_not_a_negative_total
+              expected 0.00, got 100.0
+FAIL          tests/test_pricing_spec.py::test_credit_exactly_equal_to_the_total_returns_zero
+              expected 0.00, got 100.0
+FAIL          tests/test_pricing_spec.py::test_credit_defaults_to_zero_when_not_supplied
+              expected 237.50, got 250.0
+FAIL          tests/test_pricing_spec.py::test_unrecognised_tier_raises_unknown_tier
+              DID NOT RAISE <class 'pricing.UnknownTier'>
+FAIL          tests/test_pricing_spec.py::test_tier_names_are_matched_exactly_so_wrong_case_is_unrecognised
+              DID NOT RAISE <class 'pricing.UnknownTier'>
+FAIL          tests/test_pricing_spec.py::test_a_missing_tier_raises_unknown_tier
+              DID NOT RAISE <class 'pricing.UnknownTier'>
+FAIL          tests/test_pricing_spec.py::test_a_half_cent_tie_rounds_away_from_zero
+              expected 0.13, got 0.12
+FAIL          tests/test_pricing_spec.py::test_a_half_cent_tie_rounds_away_from_zero_at_a_larger_magnitude
+              expected 2.13, got 2.12
+PASS          tests/test_pricing_spec.py::test_a_third_decimal_below_a_half_rounds_down
+PASS          tests/test_pricing_spec.py::test_a_third_decimal_above_a_half_rounds_up
+FAIL          tests/test_pricing_spec.py::test_a_total_with_a_third_decimal_is_rounded_after_the_tier_discount
+              expected 89.99, got 99.99
+-- before/replacement: 8 passed, 17 failed, 0 error, 0 skipped (runner=pytest-shim)
+--- replacement/before: exit code 1 ---

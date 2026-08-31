@@ -1,0 +1,2 @@
+httpkit/client.py   | 24 ++++++++++++--
+tests/test_retry.py | 18 ++++++++++++

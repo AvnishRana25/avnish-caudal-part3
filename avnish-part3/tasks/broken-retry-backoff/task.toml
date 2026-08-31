@@ -1,0 +1,17 @@
+schema_version = "1.3"
+
+[environment]
+os = "linux"
+cpus = 2
+memory_mb = 4096
+gpus = 0
+network_mode = "public"
+
+[verifier]
+network_mode = "no-network"
+timeout_sec = 900
+
+[metadata]
+category = "backend"
+difficulty_explanation = "TODO: explain difficulty"
+source = "https://github.com/acme/httpkit/pull/812"

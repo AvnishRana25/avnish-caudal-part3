@@ -1,0 +1,12 @@
+{
+  "runner": "pytest",
+  "fail_to_pass": [
+    "tests/test_csv.py::test_quoted_field_with_comma",
+    "tests/test_csv.py::test_basic",
+    "tests/test_csv.py::test_roundtrip_property[hypothesis-3f9c1a2b]"
+  ],
+  "pass_to_pass": [
+    "tests/test_csv.py::test_quoted_field_with_comma",
+    "tests/test_csv.py::test_plain_row_splits_on_commas"
+  ]
+}

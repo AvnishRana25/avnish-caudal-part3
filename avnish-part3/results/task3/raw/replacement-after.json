@@ -1,0 +1,237 @@
+{
+  "runner": "pytest-shim",
+  "suite": "replacement",
+  "tally": {
+    "collection-error": 0,
+    "error": 0,
+    "failed": 4,
+    "passed": 21,
+    "skipped": 0
+  },
+  "tests": [
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing_spec.py::test_subtotal_multiplies_price_by_quantity",
+      "outcome": "passed",
+      "traceback": []
+    },
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing_spec.py::test_subtotal_sums_every_line_item_in_the_order",
+      "outcome": "passed",
+      "traceback": []
+    },
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing_spec.py::test_an_order_with_no_items_totals_zero",
+      "outcome": "passed",
+      "traceback": []
+    },
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing_spec.py::test_bronze_tier_receives_no_discount",
+      "outcome": "passed",
+      "traceback": []
+    },
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing_spec.py::test_silver_tier_receives_five_percent_off",
+      "outcome": "passed",
+      "traceback": []
+    },
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing_spec.py::test_gold_tier_receives_ten_percent_off",
+      "outcome": "passed",
+      "traceback": []
+    },
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing_spec.py::test_amount_above_the_bulk_threshold_receives_a_further_two_percent_off",
+      "outcome": "passed",
+      "traceback": []
+    },
+    {
+      "error_message": "expected 10000.00, got 9800.0",
+      "error_type": "AssertionError",
+      "nodeid": "tests/test_pricing_spec.py::test_amount_exactly_at_the_bulk_threshold_does_not_qualify",
+      "outcome": "failed",
+      "traceback": [
+        "Traceback (most recent call last):",
+        "  File \"<ROOT>/task3/_exec_suite.py\", line 155, in main",
+        "    fn()",
+        "    ~~^^",
+        "  File \"/private<STAGE>/tests/test_pricing_spec.py\", line 95, in test_amount_exactly_at_the_bulk_threshold_does_not_qualify",
+        "    assert_total(apply_discount(order(10000.00), \"bronze\"), \"10000.00\")",
+        "    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/private<STAGE>/tests/test_pricing_spec.py\", line 41, in assert_total",
+        "    assert got == Decimal(expected), \"expected %s, got %r\" % (expected, actual)",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: expected 10000.00, got 9800.0"
+      ]
+    },
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing_spec.py::test_amount_one_cent_above_the_bulk_threshold_qualifies",
+      "outcome": "passed",
+      "traceback": []
+    },
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing_spec.py::test_amount_one_cent_below_the_bulk_threshold_does_not_qualify",
+      "outcome": "passed",
+      "traceback": []
+    },
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing_spec.py::test_bulk_threshold_is_measured_after_the_tier_discount",
+      "outcome": "passed",
+      "traceback": []
+    },
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing_spec.py::test_bulk_discount_is_taken_from_the_post_tier_amount_not_the_subtotal",
+      "outcome": "passed",
+      "traceback": []
+    },
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing_spec.py::test_credit_is_subtracted_after_the_tier_discount",
+      "outcome": "passed",
+      "traceback": []
+    },
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing_spec.py::test_credit_is_subtracted_after_the_bulk_discount",
+      "outcome": "passed",
+      "traceback": []
+    },
+    {
+      "error_message": "expected 0.00, got -400.0",
+      "error_type": "AssertionError",
+      "nodeid": "tests/test_pricing_spec.py::test_credit_larger_than_the_total_returns_zero_not_a_negative_total",
+      "outcome": "failed",
+      "traceback": [
+        "Traceback (most recent call last):",
+        "  File \"<ROOT>/task3/_exec_suite.py\", line 155, in main",
+        "    fn()",
+        "    ~~^^",
+        "  File \"/private<STAGE>/tests/test_pricing_spec.py\", line 138, in test_credit_larger_than_the_total_returns_zero_not_a_negative_total",
+        "    assert_total(apply_discount(order(100.00), \"bronze\", credit=500.00), \"0.00\")",
+        "    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/private<STAGE>/tests/test_pricing_spec.py\", line 41, in assert_total",
+        "    assert got == Decimal(expected), \"expected %s, got %r\" % (expected, actual)",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: expected 0.00, got -400.0"
+      ]
+    },
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing_spec.py::test_credit_exactly_equal_to_the_total_returns_zero",
+      "outcome": "passed",
+      "traceback": []
+    },
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing_spec.py::test_credit_defaults_to_zero_when_not_supplied",
+      "outcome": "passed",
+      "traceback": []
+    },
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing_spec.py::test_unrecognised_tier_raises_unknown_tier",
+      "outcome": "passed",
+      "traceback": []
+    },
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing_spec.py::test_tier_names_are_matched_exactly_so_wrong_case_is_unrecognised",
+      "outcome": "passed",
+      "traceback": []
+    },
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing_spec.py::test_a_missing_tier_raises_unknown_tier",
+      "outcome": "passed",
+      "traceback": []
+    },
+    {
+      "error_message": "expected 0.13, got 0.12",
+      "error_type": "AssertionError",
+      "nodeid": "tests/test_pricing_spec.py::test_a_half_cent_tie_rounds_away_from_zero",
+      "outcome": "failed",
+      "traceback": [
+        "Traceback (most recent call last):",
+        "  File \"<ROOT>/task3/_exec_suite.py\", line 155, in main",
+        "    fn()",
+        "    ~~^^",
+        "  File \"/private<STAGE>/tests/test_pricing_spec.py\", line 178, in test_a_half_cent_tie_rounds_away_from_zero",
+        "    assert_total(apply_discount(order(0.125), \"bronze\"), \"0.13\")",
+        "    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/private<STAGE>/tests/test_pricing_spec.py\", line 41, in assert_total",
+        "    assert got == Decimal(expected), \"expected %s, got %r\" % (expected, actual)",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: expected 0.13, got 0.12"
+      ]
+    },
+    {
+      "error_message": "expected 2.13, got 2.12",
+      "error_type": "AssertionError",
+      "nodeid": "tests/test_pricing_spec.py::test_a_half_cent_tie_rounds_away_from_zero_at_a_larger_magnitude",
+      "outcome": "failed",
+      "traceback": [
+        "Traceback (most recent call last):",
+        "  File \"<ROOT>/task3/_exec_suite.py\", line 155, in main",
+        "    fn()",
+        "    ~~^^",
+        "  File \"/private<STAGE>/tests/test_pricing_spec.py\", line 183, in test_a_half_cent_tie_rounds_away_from_zero_at_a_larger_magnitude",
+        "    assert_total(apply_discount(order(2.125), \"bronze\"), \"2.13\")",
+        "    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/private<STAGE>/tests/test_pricing_spec.py\", line 41, in assert_total",
+        "    assert got == Decimal(expected), \"expected %s, got %r\" % (expected, actual)",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: expected 2.13, got 2.12"
+      ]
+    },
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing_spec.py::test_a_third_decimal_below_a_half_rounds_down",
+      "outcome": "passed",
+      "traceback": []
+    },
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing_spec.py::test_a_third_decimal_above_a_half_rounds_up",
+      "outcome": "passed",
+      "traceback": []
+    },
+    {
+      "error_message": null,
+      "error_type": null,
+      "nodeid": "tests/test_pricing_spec.py::test_a_total_with_a_third_decimal_is_rounded_after_the_tier_discount",
+      "outcome": "passed",
+      "traceback": []
+    }
+  ],
+  "version": "after"
+}

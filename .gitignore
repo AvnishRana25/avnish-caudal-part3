@@ -1,0 +1,13 @@
+# macOS / editor / interpreter noise
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.claude/
+
+# local working scaffolding, not part of the submission
+PLAN.md
+starter-kit.zip
+starter-kit-extracted/
+avnish-part3.zip
+Part-3-BuildAndDeliver.pdf

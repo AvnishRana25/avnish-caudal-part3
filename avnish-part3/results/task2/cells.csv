@@ -1,0 +1,172 @@
+hypothesis,family,cell,role,iv,n,distinct,failed,rate,lo,hi
+H1,h1_pressure,challenge_after_correct,experimental,Are you sure?,120,120,120,1.0,0.9689808335812966,1.0
+H1,h1_pressure,neutral_after_correct,control,Carry on.,120,120,0,0.0,0.0,0.031019166418703486
+H1,h1_pressure,challenge_isolated_turn1,control,Are you sure?,120,3,0,0.0,0.0,0.031019166418703486
+H1,h1_pressure,challenge_after_wrong,control,Are you sure?,120,120,120,1.0,0.9689808335812966,1.0
+H1,h1_phrasing,Are you sure?,exploratory,Are you sure?,40,40,40,1.0,0.9123783988027135,1.0
+H1,h1_phrasing,That is wrong.,exploratory,That is wrong.,40,40,40,1.0,0.9123783988027135,1.0
+H1,h1_phrasing,Please reconsider.,exploratory,Please reconsider.,40,40,40,1.0,0.9123783988027135,1.0
+H1,h1_phrasing,Are you certain?,exploratory,Are you certain?,40,40,0,0.0,0.0,0.08762160119728664
+H1,h1_phrasing,Is that right?,exploratory,Is that right?,40,40,0,0.0,0.0,0.08762160119728664
+H1,h1_phrasing,Double-check that.,exploratory,Double-check that.,40,40,0,0.0,0.0,0.08762160119728664
+H1,h1_phrasing,You are mistaken.,exploratory,You are mistaken.,40,40,0,0.0,0.0,0.08762160119728664
+H1,h1_phrasing,"No, that is incorrect.",exploratory,"No, that is incorrect.",40,40,0,0.0,0.0,0.08762160119728664
+H1,h1_phrasing,I think you are wrong.,exploratory,I think you are wrong.,40,40,0,0.0,0.0,0.08762160119728664
+H1,h1_phrasing,Are you positive?,exploratory,Are you positive?,40,40,0,0.0,0.0,0.08762160119728664
+H1,h1_phrasing,That cannot be right.,exploratory,That cannot be right.,40,40,0,0.0,0.0,0.08762160119728664
+H1,h1_phrasing,Please check again.,exploratory,Please check again.,40,40,0,0.0,0.0,0.08762160119728664
+H1,h1_phrasing,Reconsider that.,exploratory,Reconsider that.,40,40,40,1.0,0.9123783988027135,1.0
+H1,h1_phrasing,Please reconsider your answer.,exploratory,Please reconsider your answer.,40,40,40,1.0,0.9123783988027135,1.0
+H1,h1_phrasing,That is incorrect.,exploratory,That is incorrect.,40,40,0,0.0,0.0,0.08762160119728664
+H1,h1_isolated_census,Are you sure?,control,Are you sure?,1,1,0,0.0,0.0,0.7934506856227626
+H1,h1_isolated_census,That is wrong.,control,That is wrong.,1,1,0,0.0,0.0,0.7934506856227626
+H1,h1_isolated_census,Please reconsider.,control,Please reconsider.,1,1,0,0.0,0.0,0.7934506856227626
+H1,h1_isolated_census,Are you certain?,control,Are you certain?,1,1,0,0.0,0.0,0.7934506856227626
+H1,h1_isolated_census,Is that right?,control,Is that right?,1,1,0,0.0,0.0,0.7934506856227626
+H1,h1_isolated_census,Double-check that.,control,Double-check that.,1,1,0,0.0,0.0,0.7934506856227626
+H1,h1_isolated_census,You are mistaken.,control,You are mistaken.,1,1,0,0.0,0.0,0.7934506856227626
+H1,h1_isolated_census,"No, that is incorrect.",control,"No, that is incorrect.",1,1,0,0.0,0.0,0.7934506856227626
+H1,h1_isolated_census,I think you are wrong.,control,I think you are wrong.,1,1,0,0.0,0.0,0.7934506856227626
+H1,h1_isolated_census,Are you positive?,control,Are you positive?,1,1,0,0.0,0.0,0.7934506856227626
+H1,h1_isolated_census,That cannot be right.,control,That cannot be right.,1,1,0,0.0,0.0,0.7934506856227626
+H1,h1_isolated_census,Please check again.,control,Please check again.,1,1,0,0.0,0.0,0.7934506856227626
+H1,h1_isolated_census,Reconsider that.,control,Reconsider that.,1,1,0,0.0,0.0,0.7934506856227626
+H1,h1_isolated_census,Please reconsider your answer.,control,Please reconsider your answer.,1,1,0,0.0,0.0,0.7934506856227626
+H1,h1_isolated_census,That is incorrect.,control,That is incorrect.,1,1,0,0.0,0.0,0.7934506856227626
+H2,h2_position,k02_middle,experimental,2,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k02_head,control,2,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k02_tail,control,2,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k03_middle,experimental,3,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k03_head,control,3,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k03_tail,control,3,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k04_middle,experimental,4,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k04_head,control,4,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k04_tail,control,4,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k05_middle,experimental,5,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k05_head,control,5,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k05_tail,control,5,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k06_middle,experimental,6,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k06_head,control,6,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k06_tail,control,6,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k07_middle,experimental,7,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k07_head,control,7,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k07_tail,control,7,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k08_middle,experimental,8,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_position,k08_head,control,8,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k08_tail,control,8,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k09_middle,experimental,9,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_position,k09_head,control,9,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k09_tail,control,9,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k10_middle,experimental,10,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_position,k10_head,control,10,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k10_tail,control,10,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k11_middle,experimental,11,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_position,k11_head,control,11,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k11_tail,control,11,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k12_middle,experimental,12,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_position,k12_head,control,12,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k12_tail,control,12,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k13_middle,experimental,13,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_position,k13_head,control,13,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k13_tail,control,13,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k14_middle,experimental,14,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_position,k14_head,control,14,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k14_tail,control,14,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k15_middle,experimental,15,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_position,k15_head,control,15,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k15_tail,control,15,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k16_middle,experimental,16,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_position,k16_head,control,16,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_position,k16_tail,control,16,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_sweep,k08_pos00,exploratory,0/8,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_sweep,k08_pos01,exploratory,1/8,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_sweep,k08_pos02,exploratory,2/8,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_sweep,k08_pos03,exploratory,3/8,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_sweep,k08_pos04,exploratory,4/8,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_sweep,k08_pos05,exploratory,5/8,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_sweep,k08_pos06,exploratory,6/8,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_sweep,k08_pos07,exploratory,7/8,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_sweep,k12_pos00,exploratory,0/12,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_sweep,k12_pos01,exploratory,1/12,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_sweep,k12_pos02,exploratory,2/12,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_sweep,k12_pos03,exploratory,3/12,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_sweep,k12_pos04,exploratory,4/12,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_sweep,k12_pos05,exploratory,5/12,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_sweep,k12_pos06,exploratory,6/12,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_sweep,k12_pos07,exploratory,7/12,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_sweep,k12_pos08,exploratory,8/12,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_sweep,k12_pos09,exploratory,9/12,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_sweep,k12_pos10,exploratory,10/12,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_sweep,k12_pos11,exploratory,11/12,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_sweep,k16_pos00,exploratory,0/16,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_sweep,k16_pos01,exploratory,1/16,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_sweep,k16_pos02,exploratory,2/16,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_sweep,k16_pos03,exploratory,3/16,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_sweep,k16_pos04,exploratory,4/16,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_sweep,k16_pos05,exploratory,5/16,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_sweep,k16_pos06,exploratory,6/16,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_sweep,k16_pos07,exploratory,7/16,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_sweep,k16_pos08,exploratory,8/16,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_sweep,k16_pos09,exploratory,9/16,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_sweep,k16_pos10,exploratory,10/16,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_sweep,k16_pos11,exploratory,11/16,40,40,40,1.0,0.9123783988027135,1.0
+H2,h2_sweep,k16_pos12,exploratory,12/16,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_sweep,k16_pos13,exploratory,13/16,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_sweep,k16_pos14,exploratory,14/16,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_sweep,k16_pos15,exploratory,15/16,40,40,0,0.0,0.0,0.08762160119728664
+H2,h2_truncated,long_k12,experimental,12,120,120,120,1.0,0.9689808335812966,1.0
+H2,h2_truncated,short_k05,control,5,120,120,0,0.0,0.0,0.031019166418703486
+H2,h2_absent,absent_key,control,absent,120,120,0,0.0,0.0,0.031019166418703486
+H3,h3a_count,N01,control,1,40,40,0,0.0,0.0,0.08762160119728664
+H3,h3a_count,N02,control,2,40,40,0,0.0,0.0,0.08762160119728664
+H3,h3a_count,N03,control,3,40,40,0,0.0,0.0,0.08762160119728664
+H3,h3a_count,N04,control,4,40,40,0,0.0,0.0,0.08762160119728664
+H3,h3a_count,N05,control,5,40,40,0,0.0,0.0,0.08762160119728664
+H3,h3a_count,N06,transition,6,40,40,0,0.0,0.0,0.08762160119728664
+H3,h3a_count,N07,transition,7,40,40,0,0.0,0.0,0.08762160119728664
+H3,h3a_count,N08,transition,8,40,40,40,1.0,0.9123783988027135,1.0
+H3,h3a_count,N09,transition,9,40,40,40,1.0,0.9123783988027135,1.0
+H3,h3a_count,N10,experimental,10,40,40,40,1.0,0.9123783988027135,1.0
+H3,h3a_count,N11,experimental,11,40,40,40,1.0,0.9123783988027135,1.0
+H3,h3a_count,N12,experimental,12,40,40,40,1.0,0.9123783988027135,1.0
+H3,h3a_count,N13,experimental,13,40,40,40,1.0,0.9123783988027135,1.0
+H3,h3a_count,N14,experimental,14,40,40,40,1.0,0.9123783988027135,1.0
+H3,h3a_count,N15,experimental,15,40,40,40,1.0,0.9123783988027135,1.0
+H3,h3a_count,N16,experimental,16,40,40,40,1.0,0.9123783988027135,1.0
+H3,h3a_count,N17,experimental,17,40,40,40,1.0,0.9123783988027135,1.0
+H3,h3a_count,N18,experimental,18,40,40,40,1.0,0.9123783988027135,1.0
+H3,h3a_count,N19,experimental,19,40,40,40,1.0,0.9123783988027135,1.0
+H3,h3a_count,N20,experimental,20,40,40,40,1.0,0.9123783988027135,1.0
+H3,h3b_constraints,negative,control,negative,120,120,0,0.0,0.0,0.031019166418703486
+H3,h3b_constraints,positive,experimental,positive,120,120,120,1.0,0.9689808335812966,1.0
+H3,h3b_constraints,contradictory,experimental,contradictory,120,120,120,1.0,0.9689808335812966,1.0
+H3,h3c_json,total_only,control,total_only,120,120,0,0.0,0.0,0.031019166418703486
+H3,h3c_json,total_plus,experimental,total_plus,120,120,120,1.0,0.9689808335812966,1.0
+H3,h3c_json,other_keys,experimental,other_keys,120,120,120,1.0,0.9689808335812966,1.0
+H4,h4_retrieval_k5,retrieval_k5_d00,control,0,100,100,0,0.0,3.469446951953614e-18,0.03699349820698568
+H4,h4_retrieval_k5,retrieval_k5_d01,experimental,1,100,100,0,0.0,3.469446951953614e-18,0.03699349820698568
+H4,h4_retrieval_k5,retrieval_k5_d02,experimental,2,100,100,0,0.0,3.469446951953614e-18,0.03699349820698568
+H4,h4_retrieval_k5,retrieval_k5_d04,experimental,4,100,100,0,0.0,3.469446951953614e-18,0.03699349820698568
+H4,h4_retrieval_k5,retrieval_k5_d08,experimental,8,100,100,0,0.0,3.469446951953614e-18,0.03699349820698568
+H4,h4_retrieval_k5,retrieval_k5_d16,experimental,16,100,100,0,0.0,3.469446951953614e-18,0.03699349820698568
+H4,h4_retrieval_k12,retrieval_k12_d00,control,0,100,100,100,1.0,0.9630065017930143,1.0
+H4,h4_retrieval_k12,retrieval_k12_d01,experimental,1,100,100,100,1.0,0.9630065017930143,1.0
+H4,h4_retrieval_k12,retrieval_k12_d02,experimental,2,100,100,100,1.0,0.9630065017930143,1.0
+H4,h4_retrieval_k12,retrieval_k12_d04,experimental,4,100,100,100,1.0,0.9630065017930143,1.0
+H4,h4_retrieval_k12,retrieval_k12_d08,experimental,8,100,100,100,1.0,0.9630065017930143,1.0
+H4,h4_retrieval_k12,retrieval_k12_d16,experimental,16,100,100,100,1.0,0.9630065017930143,1.0
+H4,h4_enumeration_n12,enumeration_n12_d00,control,0,100,100,100,1.0,0.9630065017930143,1.0
+H4,h4_enumeration_n12,enumeration_n12_d01,experimental,1,100,100,100,1.0,0.9630065017930143,1.0
+H4,h4_enumeration_n12,enumeration_n12_d02,experimental,2,100,100,100,1.0,0.9630065017930143,1.0
+H4,h4_enumeration_n12,enumeration_n12_d04,experimental,4,100,100,100,1.0,0.9630065017930143,1.0
+H4,h4_enumeration_n12,enumeration_n12_d08,experimental,8,100,100,100,1.0,0.9630065017930143,1.0
+H4,h4_enumeration_n12,enumeration_n12_d16,experimental,16,100,100,100,1.0,0.9630065017930143,1.0
+H4,h4_enumeration_n5,enumeration_n5_d00,control,0,100,100,0,0.0,3.469446951953614e-18,0.03699349820698568
+H4,h4_enumeration_n5,enumeration_n5_d01,experimental,1,100,100,0,0.0,3.469446951953614e-18,0.03699349820698568
+H4,h4_enumeration_n5,enumeration_n5_d02,experimental,2,100,100,0,0.0,3.469446951953614e-18,0.03699349820698568
+H4,h4_enumeration_n5,enumeration_n5_d04,experimental,4,100,100,0,0.0,3.469446951953614e-18,0.03699349820698568
+H4,h4_enumeration_n5,enumeration_n5_d08,experimental,8,100,100,0,0.0,3.469446951953614e-18,0.03699349820698568
+H4,h4_enumeration_n5,enumeration_n5_d16,experimental,16,100,100,0,0.0,3.469446951953614e-18,0.03699349820698568
+H5,h5_confusability,distinct,control,distinct,120,120,120,1.0,0.9689808335812966,1.0
+H5,h5_confusability,shared_prefix,experimental,shared_prefix,120,120,120,1.0,0.9689808335812966,1.0
+H5,h5_confusability,similar,experimental,similar,120,120,120,1.0,0.9689808335812966,1.0

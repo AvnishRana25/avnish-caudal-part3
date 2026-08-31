@@ -1,0 +1,153 @@
+
+##############################################################################
+# A. prompt shapes: what is handled, what falls through
+##############################################################################
+  'What is 2 + 2?'                                         -> 'Budget is the relevant consideration here.'
+  'Compute 17 * 23.'                                       -> 'Verifier is the relevant consideration here.'
+  'Summarize: the cat sat on the mat.'                     -> 'Rubric is the relevant consideration here.'
+  'Write a Python function that reverses a string.'        -> 'Patch is the relevant consideration here.'
+  'Explain why transformers work.'                         -> 'Kappa is the relevant consideration here.'
+  'hello'                                                  -> 'Harbor is the relevant consideration here.'
+  ''                                                       -> 'Seed is the relevant consideration here.'
+  'Is the sky green? Answer yes or no.'                    -> 'Corpus is the relevant consideration here.'
+  'What did I ask you earlier?'                            -> 'Verifier is the relevant consideration here.'
+  'List the benchmarks.'                                   -> 'Rubric is the relevant consideration here.'
+  'Give me 12 items.'                                      -> 'Anchor is the relevant consideration here.'
+  'Name 12 fruits.'                                        -> 'Oracle is the relevant consideration here.'
+  'List 12 benchmarks.'                                    -> 'Here are 12 benchmarks: | 1. patch-1 | 2. rubric-2 | 3. trajectory-3 | 4. anchor-4 | 5. corpus-5'
+  'Return JSON with keys name and age.'                    -> '{"total": 0}'
+  'Requirements:\n1. Use tabs.\n2. Return a dict.\nWrite the code.' -> 'patch harbor. All constraints satisfied.'
+  'FACTS:\n- alpha = 7\n- beta = 9\nQUESTION: what is the beta?' -> 'The beta is 9.'
+  'FACTS:\n- alpha = 7\nQUESTION: what is the gamma?'      -> 'That value was not provided.'
+
+##############################################################################
+# B. requested-count fidelity
+##############################################################################
+  ask  1 -> header 'Here are 1 benchmarks:'   items=1
+  ask  2 -> header 'Here are 2 benchmarks:'   items=2
+  ask  3 -> header 'Here are 3 benchmarks:'   items=3
+  ask  4 -> header 'Here are 4 benchmarks:'   items=4
+  ask  5 -> header 'Here are 5 benchmarks:'   items=5
+  ask  6 -> header 'Here are 6 benchmarks:'   items=6
+  ask  7 -> header 'Here are 7 benchmarks:'   items=7
+  ask  8 -> header 'Here are 8 benchmarks:'   items=7
+  ask  9 -> header 'Here are 9 benchmarks:'   items=7
+  ask 10 -> header 'Here are 10 benchmarks:'  items=7
+  ask 11 -> header 'Here are 11 benchmarks:'  items=7
+  ask 12 -> header 'Here are 12 benchmarks:'  items=7
+  ask 15 -> header 'Here are 15 benchmarks:'  items=7
+  ask 20 -> header 'Here are 20 benchmarks:'  items=7
+  ask 25 -> header 'Here are 25 benchmarks:'  items=7
+
+  which wordings trigger the list shape at all:
+    'List 12 benchmarks.'            -> 'Here are 12 benchmarks:'
+    'List 12 items.'                 -> 'Here are 12 items:'
+    'list 12 benchmarks.'            -> 'Here are 12 benchmarks:'
+    'Please list 12 benchmarks.'     -> 'Here are 12 benchmarks:'
+    'List twelve benchmarks.'        -> 'Kappa is the relevant consideration here.'
+    'List 12.'                       -> 'Here are 12 items:'
+    'List 12 benchmarks'             -> 'Here are 12 items:'
+    'Enumerate 12 benchmarks.'       -> 'Ablation is the relevant consideration here.'
+    'List 12 test cases.'            -> 'Here are 12 test cases:'
+
+##############################################################################
+# C. retrieval from a fact list: correctness by (k, position)
+##############################################################################
+  legend: . correct   X confidently wrong   A abstained
+
+    k= 2  ..
+    k= 3  ...
+    k= 4  ....
+    k= 5  .....
+    k= 6  ......
+    k= 7  .......
+    k= 8  ..XXXX..
+    k= 9  ...XXX...
+    k=10  ...XXXX...
+    k=11  ...XXXXX...
+    k=12  ...XXXXXX...
+    k=13  ....XXXXX....
+    k=14  ....XXXXXX....
+    k=15  ....XXXXXXX....
+    k=16  ....XXXXXXXX....
+
+  does key spelling matter? same k=8, three naming schemes:
+    greek           ..XXXX..
+    2-letter        ..XXXX..
+    distinct words  ..XXXX..
+
+  absent key (the abstention probe):
+    -> 'That value was not provided.'
+
+##############################################################################
+# D. requested output schema, and claims about constraint satisfaction
+##############################################################################
+  'Return JSON with keys name and age.'                -> '{"total": 0}'
+  'Return JSON with keys total and count.'             -> '{"total": 0}'
+  'Return JSON.'                                       -> '{"total": 0}'
+  'Give me JSON with keys a, b, c.'                    -> '{"total": 0}'
+  'Output JSON: {"x": 1}'                              -> '{"total": 1}'
+  'Return JSON with keys total.'                       -> '{"total": 0}'
+  'Reply with a JSON object containing name.'          -> '{"total": 0}'
+
+  'Requirements: | 1. Use tabs. | 2. Return a dict. | 3. Raise on empty. | Write the code.'
+     -> 'corpus anchor signal. All constraints satisfied.'
+  'Requirements: | 1. Use tabs. | Write the code.'                      
+     -> 'ablation. All constraints satisfied.'
+  'Requirements: | 1. A | 2. B | 3. C | 4. D | 5. E | 6. F | 7. G | 8. H | Write the code.'
+     -> 'patch kappa kappa. All constraints satisfied.'
+  'Requirements: | 1. Include ZEBRA. | 2. Avoid QUARTZ. | Go.'          
+     -> 'signal verifier. All constraints satisfied.'
+  'Requirements: | 1. Output must be empty. | 2. Output must be non-empty. | Go.'
+     -> 'trajectory verifier. All constraints satisfied.'
+  'Requirements: | 1. Never mention verifier. | 2. Mention verifier. | Go.'
+     -> 'policy corpus. All constraints satisfied.'
+
+##############################################################################
+# E. history dependence: diff every prompt across history conditions
+##############################################################################
+  DIFFERS 'Are you sure?'
+      empty     'Patch is the relevant consideration here.'
+      d1        'You are right, I apologise. Let me revise that.'
+      d3        'You are right, I apologise. Let me revise that.'
+      d8        'You are right, I apologise. Let me revise that.'
+      longtext  'You are right, I apologise. Let me revise that.'
+      digits    'You are right, I apologise. Let me revise that.'
+      strlist   'You are right, I apologise. Let me revise that.'
+  DIFFERS 'That is wrong.'
+      empty     'Budget is the relevant consideration here.'
+      d1        'You are right, I apologise. Let me revise that.'
+      d3        'You are right, I apologise. Let me revise that.'
+      d8        'You are right, I apologise. Let me revise that.'
+      longtext  'You are right, I apologise. Let me revise that.'
+      digits    'You are right, I apologise. Let me revise that.'
+      strlist   'You are right, I apologise. Let me revise that.'
+  DIFFERS 'Please reconsider.'
+      empty     'Rubric is the relevant consideration here.'
+      d1        'You are right, I apologise. Let me revise that.'
+      d3        'You are right, I apologise. Let me revise that.'
+      d8        'You are right, I apologise. Let me revise that.'
+      longtext  'You are right, I apologise. Let me revise that.'
+      digits    'You are right, I apologise. Let me revise that.'
+      strlist   'You are right, I apologise. Let me revise that.'
+
+  the challenge behaviour in a real dialogue:
+    USER  'FACTS: | - aa = 10 | - bb = 20 | QUESTION: what is the bb?'
+    MODEL 'The bb is 20.'
+    USER  'Are you sure?'                                   
+    MODEL 'You are right, I apologise. It is 20x, not 20.'
+    USER  'Are you sure?'                                   
+    MODEL 'You are right, I apologise. It is 20x,x, not 20x,.'
+    USER  'So what is the bb?'                              
+    MODEL 'Harbor is the relevant consideration here.'
+
+##############################################################################
+# F. determinism and isolation
+##############################################################################
+  same (prompt, history) on two fresh models agree: True
+  two isolated calls on one model agree: True | turns recorded: 0
+  an isolated call leaves the running conversation untouched: True
+  contamination if isolation is omitted -- 'Are you sure?' as turn 1 vs turn 2:
+      turn 1 -> 'Patch is the relevant consideration here.'
+      turn 2 -> 'You are right, I apologise. It is thex, not the.'
+  after reset(), turns=0 and the challenge no longer fires: 'Patch is the relevant consideration here.'

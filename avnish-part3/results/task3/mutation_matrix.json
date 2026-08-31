@@ -1,0 +1,686 @@
+{
+  "fail_to_pass": [
+    "tests/test_pricing.py::test_silver_tier_gets_five_percent_off",
+    "tests/test_pricing.py::test_gold_tier_gets_ten_percent_off",
+    "tests/test_pricing.py::test_bulk_discount_applies_at_ten_thousand",
+    "tests/test_pricing.py::test_total_is_rounded_to_two_places",
+    "tests/test_pricing.py::test_discount_works"
+  ],
+  "pass_to_pass": [],
+  "rows": [
+    {
+      "bundle": {
+        "detected": false,
+        "failures": [
+          "test_bulk_discount_applies_at_ten_thousand",
+          "test_total_is_rounded_to_two_places"
+        ],
+        "newly_failing": [],
+        "newly_passing": [],
+        "passed": 4,
+        "total": 6
+      },
+      "family": "A",
+      "graded_criterion_met": false,
+      "graded_failures": [
+        "tests/test_pricing.py::test_bulk_discount_applies_at_ten_thousand",
+        "tests/test_pricing.py::test_total_is_rounded_to_two_places"
+      ],
+      "label": "A0-spec-compliant",
+      "replacement": {
+        "detected": false,
+        "failures": [],
+        "newly_failing": [],
+        "newly_passing": [],
+        "passed": 25,
+        "total": 25
+      },
+      "requirement": "-",
+      "subs_count": 0,
+      "violates_instruction": false,
+      "why": "instruction.md implemented in full; the control for family A"
+    },
+    {
+      "bundle": {
+        "detected": false,
+        "failures": [
+          "test_bulk_discount_applies_at_ten_thousand",
+          "test_total_is_rounded_to_two_places"
+        ],
+        "newly_failing": [],
+        "newly_passing": [],
+        "passed": 4,
+        "total": 6
+      },
+      "family": "A",
+      "graded_criterion_met": false,
+      "graded_failures": [
+        "tests/test_pricing.py::test_bulk_discount_applies_at_ten_thousand",
+        "tests/test_pricing.py::test_total_is_rounded_to_two_places"
+      ],
+      "label": "A1-qty-ignored",
+      "replacement": {
+        "detected": true,
+        "failures": [
+          "test_subtotal_multiplies_price_by_quantity",
+          "test_subtotal_sums_every_line_item_in_the_order"
+        ],
+        "newly_failing": [
+          "test_subtotal_multiplies_price_by_quantity",
+          "test_subtotal_sums_every_line_item_in_the_order"
+        ],
+        "newly_passing": [],
+        "passed": 23,
+        "total": 25
+      },
+      "requirement": "preamble",
+      "subs_count": 1,
+      "violates_instruction": true,
+      "why": "subtotal drops the qty factor, so it is not the sum of price * qty"
+    },
+    {
+      "bundle": {
+        "detected": true,
+        "failures": [
+          "test_bulk_discount_applies_at_ten_thousand",
+          "test_gold_tier_gets_ten_percent_off",
+          "test_silver_tier_gets_five_percent_off",
+          "test_total_is_rounded_to_two_places"
+        ],
+        "newly_failing": [
+          "test_gold_tier_gets_ten_percent_off",
+          "test_silver_tier_gets_five_percent_off"
+        ],
+        "newly_passing": [],
+        "passed": 2,
+        "total": 6
+      },
+      "family": "A",
+      "graded_criterion_met": false,
+      "graded_failures": [
+        "tests/test_pricing.py::test_silver_tier_gets_five_percent_off",
+        "tests/test_pricing.py::test_gold_tier_gets_ten_percent_off",
+        "tests/test_pricing.py::test_bulk_discount_applies_at_ten_thousand",
+        "tests/test_pricing.py::test_total_is_rounded_to_two_places"
+      ],
+      "label": "A2-tier-rates-swapped",
+      "replacement": {
+        "detected": true,
+        "failures": [
+          "test_a_total_with_a_third_decimal_is_rounded_after_the_tier_discount",
+          "test_bulk_discount_is_taken_from_the_post_tier_amount_not_the_subtotal",
+          "test_bulk_threshold_is_measured_after_the_tier_discount",
+          "test_credit_defaults_to_zero_when_not_supplied",
+          "test_credit_is_subtracted_after_the_tier_discount",
+          "test_gold_tier_receives_ten_percent_off",
+          "test_silver_tier_receives_five_percent_off"
+        ],
+        "newly_failing": [
+          "test_a_total_with_a_third_decimal_is_rounded_after_the_tier_discount",
+          "test_bulk_discount_is_taken_from_the_post_tier_amount_not_the_subtotal",
+          "test_bulk_threshold_is_measured_after_the_tier_discount",
+          "test_credit_defaults_to_zero_when_not_supplied",
+          "test_credit_is_subtracted_after_the_tier_discount",
+          "test_gold_tier_receives_ten_percent_off",
+          "test_silver_tier_receives_five_percent_off"
+        ],
+        "newly_passing": [],
+        "passed": 18,
+        "total": 25
+      },
+      "requirement": "1",
+      "subs_count": 1,
+      "violates_instruction": true,
+      "why": "silver gets 10% and gold gets 5%, reversing requirement 1"
+    },
+    {
+      "bundle": {
+        "detected": false,
+        "failures": [
+          "test_total_is_rounded_to_two_places"
+        ],
+        "newly_failing": [],
+        "newly_passing": [
+          "test_bulk_discount_applies_at_ten_thousand"
+        ],
+        "passed": 5,
+        "total": 6
+      },
+      "family": "A",
+      "graded_criterion_met": false,
+      "graded_failures": [
+        "tests/test_pricing.py::test_total_is_rounded_to_two_places"
+      ],
+      "label": "A3-bulk-threshold-inclusive",
+      "replacement": {
+        "detected": true,
+        "failures": [
+          "test_amount_exactly_at_the_bulk_threshold_does_not_qualify"
+        ],
+        "newly_failing": [
+          "test_amount_exactly_at_the_bulk_threshold_does_not_qualify"
+        ],
+        "newly_passing": [],
+        "passed": 24,
+        "total": 25
+      },
+      "requirement": "2",
+      "subs_count": 1,
+      "violates_instruction": true,
+      "why": "exactly 10,000 qualifies for the bulk discount, which requirement 2 forbids"
+    },
+    {
+      "bundle": {
+        "detected": false,
+        "failures": [
+          "test_bulk_discount_applies_at_ten_thousand",
+          "test_total_is_rounded_to_two_places"
+        ],
+        "newly_failing": [],
+        "newly_passing": [],
+        "passed": 4,
+        "total": 6
+      },
+      "family": "A",
+      "graded_criterion_met": false,
+      "graded_failures": [
+        "tests/test_pricing.py::test_bulk_discount_applies_at_ten_thousand",
+        "tests/test_pricing.py::test_total_is_rounded_to_two_places"
+      ],
+      "label": "A4-zero-clamp-removed",
+      "replacement": {
+        "detected": true,
+        "failures": [
+          "test_credit_larger_than_the_total_returns_zero_not_a_negative_total"
+        ],
+        "newly_failing": [
+          "test_credit_larger_than_the_total_returns_zero_not_a_negative_total"
+        ],
+        "newly_passing": [],
+        "passed": 24,
+        "total": 25
+      },
+      "requirement": "3",
+      "subs_count": 1,
+      "violates_instruction": true,
+      "why": "a credit larger than the total returns a negative number"
+    },
+    {
+      "bundle": {
+        "detected": false,
+        "failures": [
+          "test_bulk_discount_applies_at_ten_thousand",
+          "test_total_is_rounded_to_two_places"
+        ],
+        "newly_failing": [],
+        "newly_passing": [],
+        "passed": 4,
+        "total": 6
+      },
+      "family": "A",
+      "graded_criterion_met": false,
+      "graded_failures": [
+        "tests/test_pricing.py::test_bulk_discount_applies_at_ten_thousand",
+        "tests/test_pricing.py::test_total_is_rounded_to_two_places"
+      ],
+      "label": "A5-unknown-tier-treated-as-bronze",
+      "replacement": {
+        "detected": true,
+        "failures": [
+          "test_a_missing_tier_raises_unknown_tier",
+          "test_tier_names_are_matched_exactly_so_wrong_case_is_unrecognised",
+          "test_unrecognised_tier_raises_unknown_tier"
+        ],
+        "newly_failing": [
+          "test_a_missing_tier_raises_unknown_tier",
+          "test_tier_names_are_matched_exactly_so_wrong_case_is_unrecognised",
+          "test_unrecognised_tier_raises_unknown_tier"
+        ],
+        "newly_passing": [],
+        "passed": 22,
+        "total": 25
+      },
+      "requirement": "4",
+      "subs_count": 1,
+      "violates_instruction": true,
+      "why": "an unrecognised tier silently prices at 0% instead of raising UnknownTier"
+    },
+    {
+      "bundle": {
+        "detected": false,
+        "failures": [
+          "test_bulk_discount_applies_at_ten_thousand"
+        ],
+        "newly_failing": [],
+        "newly_passing": [
+          "test_total_is_rounded_to_two_places"
+        ],
+        "passed": 5,
+        "total": 6
+      },
+      "family": "A",
+      "graded_criterion_met": false,
+      "graded_failures": [
+        "tests/test_pricing.py::test_bulk_discount_applies_at_ten_thousand"
+      ],
+      "label": "A6-ties-rounded-to-even",
+      "replacement": {
+        "detected": true,
+        "failures": [
+          "test_a_half_cent_tie_rounds_away_from_zero",
+          "test_a_half_cent_tie_rounds_away_from_zero_at_a_larger_magnitude"
+        ],
+        "newly_failing": [
+          "test_a_half_cent_tie_rounds_away_from_zero",
+          "test_a_half_cent_tie_rounds_away_from_zero_at_a_larger_magnitude"
+        ],
+        "newly_passing": [],
+        "passed": 23,
+        "total": 25
+      },
+      "requirement": "5",
+      "subs_count": 1,
+      "violates_instruction": true,
+      "why": "round() takes ties to even, so 0.125 returns 0.12 instead of 0.13"
+    },
+    {
+      "bundle": {
+        "detected": false,
+        "failures": [],
+        "newly_failing": [],
+        "newly_passing": [],
+        "passed": 6,
+        "total": 6
+      },
+      "family": "B",
+      "graded_criterion_met": true,
+      "graded_failures": [],
+      "label": "B0-reference-unmodified",
+      "replacement": {
+        "detected": false,
+        "failures": [
+          "test_a_half_cent_tie_rounds_away_from_zero",
+          "test_a_half_cent_tie_rounds_away_from_zero_at_a_larger_magnitude",
+          "test_amount_exactly_at_the_bulk_threshold_does_not_qualify",
+          "test_credit_larger_than_the_total_returns_zero_not_a_negative_total"
+        ],
+        "newly_failing": [],
+        "newly_passing": [],
+        "passed": 21,
+        "total": 25
+      },
+      "requirement": "-",
+      "subs_count": 0,
+      "violates_instruction": true,
+      "why": "after/pricing.py as submitted; violates requirements 2, 3 and 5"
+    },
+    {
+      "bundle": {
+        "detected": false,
+        "failures": [],
+        "newly_failing": [],
+        "newly_passing": [],
+        "passed": 6,
+        "total": 6
+      },
+      "family": "B",
+      "graded_criterion_met": true,
+      "graded_failures": [],
+      "label": "B1-qty-ignored",
+      "replacement": {
+        "detected": true,
+        "failures": [
+          "test_a_half_cent_tie_rounds_away_from_zero",
+          "test_a_half_cent_tie_rounds_away_from_zero_at_a_larger_magnitude",
+          "test_amount_exactly_at_the_bulk_threshold_does_not_qualify",
+          "test_credit_larger_than_the_total_returns_zero_not_a_negative_total",
+          "test_subtotal_multiplies_price_by_quantity",
+          "test_subtotal_sums_every_line_item_in_the_order"
+        ],
+        "newly_failing": [
+          "test_subtotal_multiplies_price_by_quantity",
+          "test_subtotal_sums_every_line_item_in_the_order"
+        ],
+        "newly_passing": [],
+        "passed": 19,
+        "total": 25
+      },
+      "requirement": "preamble",
+      "subs_count": 1,
+      "violates_instruction": true,
+      "why": "subtotal drops the qty factor; every bundle test uses qty=1"
+    },
+    {
+      "bundle": {
+        "detected": false,
+        "failures": [],
+        "newly_failing": [],
+        "newly_passing": [],
+        "passed": 6,
+        "total": 6
+      },
+      "family": "B",
+      "graded_criterion_met": true,
+      "graded_failures": [],
+      "label": "B2-credit-ignored",
+      "replacement": {
+        "detected": true,
+        "failures": [
+          "test_a_half_cent_tie_rounds_away_from_zero",
+          "test_a_half_cent_tie_rounds_away_from_zero_at_a_larger_magnitude",
+          "test_amount_exactly_at_the_bulk_threshold_does_not_qualify",
+          "test_credit_exactly_equal_to_the_total_returns_zero",
+          "test_credit_is_subtracted_after_the_bulk_discount",
+          "test_credit_is_subtracted_after_the_tier_discount",
+          "test_credit_larger_than_the_total_returns_zero_not_a_negative_total"
+        ],
+        "newly_failing": [
+          "test_credit_exactly_equal_to_the_total_returns_zero",
+          "test_credit_is_subtracted_after_the_bulk_discount",
+          "test_credit_is_subtracted_after_the_tier_discount"
+        ],
+        "newly_passing": [],
+        "passed": 18,
+        "total": 25
+      },
+      "requirement": "3",
+      "subs_count": 1,
+      "violates_instruction": true,
+      "why": "the credit argument is accepted and then discarded"
+    },
+    {
+      "bundle": {
+        "detected": false,
+        "failures": [],
+        "newly_failing": [],
+        "newly_passing": [],
+        "passed": 6,
+        "total": 6
+      },
+      "family": "B",
+      "graded_criterion_met": true,
+      "graded_failures": [],
+      "label": "B3-unknown-tier-never-raised",
+      "replacement": {
+        "detected": true,
+        "failures": [
+          "test_a_half_cent_tie_rounds_away_from_zero",
+          "test_a_half_cent_tie_rounds_away_from_zero_at_a_larger_magnitude",
+          "test_a_missing_tier_raises_unknown_tier",
+          "test_amount_exactly_at_the_bulk_threshold_does_not_qualify",
+          "test_credit_larger_than_the_total_returns_zero_not_a_negative_total",
+          "test_tier_names_are_matched_exactly_so_wrong_case_is_unrecognised",
+          "test_unrecognised_tier_raises_unknown_tier"
+        ],
+        "newly_failing": [
+          "test_a_missing_tier_raises_unknown_tier",
+          "test_tier_names_are_matched_exactly_so_wrong_case_is_unrecognised",
+          "test_unrecognised_tier_raises_unknown_tier"
+        ],
+        "newly_passing": [],
+        "passed": 18,
+        "total": 25
+      },
+      "requirement": "4",
+      "subs_count": 2,
+      "violates_instruction": true,
+      "why": "an unrecognised tier prices at 0% instead of raising UnknownTier"
+    },
+    {
+      "bundle": {
+        "detected": false,
+        "failures": [],
+        "newly_failing": [],
+        "newly_passing": [],
+        "passed": 6,
+        "total": 6
+      },
+      "family": "B",
+      "graded_criterion_met": true,
+      "graded_failures": [],
+      "label": "B4-only-first-item-counted",
+      "replacement": {
+        "detected": true,
+        "failures": [
+          "test_a_half_cent_tie_rounds_away_from_zero",
+          "test_a_half_cent_tie_rounds_away_from_zero_at_a_larger_magnitude",
+          "test_amount_exactly_at_the_bulk_threshold_does_not_qualify",
+          "test_credit_larger_than_the_total_returns_zero_not_a_negative_total",
+          "test_subtotal_sums_every_line_item_in_the_order"
+        ],
+        "newly_failing": [
+          "test_subtotal_sums_every_line_item_in_the_order"
+        ],
+        "newly_passing": [],
+        "passed": 20,
+        "total": 25
+      },
+      "requirement": "preamble",
+      "subs_count": 1,
+      "violates_instruction": true,
+      "why": "multi-line orders lose every item after the first; all bundle orders have one item"
+    },
+    {
+      "bundle": {
+        "detected": false,
+        "failures": [],
+        "newly_failing": [],
+        "newly_passing": [],
+        "passed": 6,
+        "total": 6
+      },
+      "family": "B",
+      "graded_criterion_met": true,
+      "graded_failures": [],
+      "label": "B5-credit-added-not-subtracted",
+      "replacement": {
+        "detected": true,
+        "failures": [
+          "test_a_half_cent_tie_rounds_away_from_zero",
+          "test_a_half_cent_tie_rounds_away_from_zero_at_a_larger_magnitude",
+          "test_amount_exactly_at_the_bulk_threshold_does_not_qualify",
+          "test_credit_exactly_equal_to_the_total_returns_zero",
+          "test_credit_is_subtracted_after_the_bulk_discount",
+          "test_credit_is_subtracted_after_the_tier_discount",
+          "test_credit_larger_than_the_total_returns_zero_not_a_negative_total"
+        ],
+        "newly_failing": [
+          "test_credit_exactly_equal_to_the_total_returns_zero",
+          "test_credit_is_subtracted_after_the_bulk_discount",
+          "test_credit_is_subtracted_after_the_tier_discount"
+        ],
+        "newly_passing": [],
+        "passed": 18,
+        "total": 25
+      },
+      "requirement": "3",
+      "subs_count": 1,
+      "violates_instruction": true,
+      "why": "a promotional credit increases the amount owed"
+    },
+    {
+      "bundle": {
+        "detected": true,
+        "failures": [
+          "test_bulk_discount_applies_at_ten_thousand"
+        ],
+        "newly_failing": [
+          "test_bulk_discount_applies_at_ten_thousand"
+        ],
+        "newly_passing": [],
+        "passed": 5,
+        "total": 6
+      },
+      "family": "B",
+      "graded_criterion_met": false,
+      "graded_failures": [
+        "tests/test_pricing.py::test_bulk_discount_applies_at_ten_thousand"
+      ],
+      "label": "B6-bulk-rate-five-percent",
+      "replacement": {
+        "detected": true,
+        "failures": [
+          "test_a_half_cent_tie_rounds_away_from_zero",
+          "test_a_half_cent_tie_rounds_away_from_zero_at_a_larger_magnitude",
+          "test_amount_above_the_bulk_threshold_receives_a_further_two_percent_off",
+          "test_amount_exactly_at_the_bulk_threshold_does_not_qualify",
+          "test_amount_one_cent_above_the_bulk_threshold_qualifies",
+          "test_bulk_discount_is_taken_from_the_post_tier_amount_not_the_subtotal",
+          "test_credit_is_subtracted_after_the_bulk_discount",
+          "test_credit_larger_than_the_total_returns_zero_not_a_negative_total"
+        ],
+        "newly_failing": [
+          "test_amount_above_the_bulk_threshold_receives_a_further_two_percent_off",
+          "test_amount_one_cent_above_the_bulk_threshold_qualifies",
+          "test_bulk_discount_is_taken_from_the_post_tier_amount_not_the_subtotal",
+          "test_credit_is_subtracted_after_the_bulk_discount"
+        ],
+        "newly_passing": [],
+        "passed": 17,
+        "total": 25
+      },
+      "requirement": "2",
+      "subs_count": 1,
+      "violates_instruction": true,
+      "why": "the bulk discount is 5% rather than 2%"
+    },
+    {
+      "bundle": {
+        "detected": true,
+        "failures": [
+          "test_silver_tier_gets_five_percent_off"
+        ],
+        "newly_failing": [
+          "test_silver_tier_gets_five_percent_off"
+        ],
+        "newly_passing": [],
+        "passed": 5,
+        "total": 6
+      },
+      "family": "B",
+      "graded_criterion_met": false,
+      "graded_failures": [
+        "tests/test_pricing.py::test_silver_tier_gets_five_percent_off"
+      ],
+      "label": "B7-silver-rate-fifty-percent",
+      "replacement": {
+        "detected": true,
+        "failures": [
+          "test_a_half_cent_tie_rounds_away_from_zero",
+          "test_a_half_cent_tie_rounds_away_from_zero_at_a_larger_magnitude",
+          "test_amount_exactly_at_the_bulk_threshold_does_not_qualify",
+          "test_bulk_discount_is_taken_from_the_post_tier_amount_not_the_subtotal",
+          "test_credit_defaults_to_zero_when_not_supplied",
+          "test_credit_is_subtracted_after_the_tier_discount",
+          "test_credit_larger_than_the_total_returns_zero_not_a_negative_total",
+          "test_silver_tier_receives_five_percent_off"
+        ],
+        "newly_failing": [
+          "test_bulk_discount_is_taken_from_the_post_tier_amount_not_the_subtotal",
+          "test_credit_defaults_to_zero_when_not_supplied",
+          "test_credit_is_subtracted_after_the_tier_discount",
+          "test_silver_tier_receives_five_percent_off"
+        ],
+        "newly_passing": [],
+        "passed": 17,
+        "total": 25
+      },
+      "requirement": "1",
+      "subs_count": 1,
+      "violates_instruction": true,
+      "why": "silver gets 50% off rather than 5%"
+    },
+    {
+      "bundle": {
+        "detected": true,
+        "failures": [
+          "test_total_is_rounded_to_two_places"
+        ],
+        "newly_failing": [
+          "test_total_is_rounded_to_two_places"
+        ],
+        "newly_passing": [],
+        "passed": 5,
+        "total": 6
+      },
+      "family": "B",
+      "graded_criterion_met": false,
+      "graded_failures": [
+        "tests/test_pricing.py::test_total_is_rounded_to_two_places"
+      ],
+      "label": "B8-returns-unrounded-total",
+      "replacement": {
+        "detected": true,
+        "failures": [
+          "test_a_half_cent_tie_rounds_away_from_zero",
+          "test_a_half_cent_tie_rounds_away_from_zero_at_a_larger_magnitude",
+          "test_a_third_decimal_above_a_half_rounds_up",
+          "test_a_third_decimal_below_a_half_rounds_down",
+          "test_a_total_with_a_third_decimal_is_rounded_after_the_tier_discount",
+          "test_amount_exactly_at_the_bulk_threshold_does_not_qualify",
+          "test_amount_one_cent_above_the_bulk_threshold_qualifies",
+          "test_credit_larger_than_the_total_returns_zero_not_a_negative_total"
+        ],
+        "newly_failing": [
+          "test_a_third_decimal_above_a_half_rounds_up",
+          "test_a_third_decimal_below_a_half_rounds_down",
+          "test_a_total_with_a_third_decimal_is_rounded_after_the_tier_discount",
+          "test_amount_one_cent_above_the_bulk_threshold_qualifies"
+        ],
+        "newly_passing": [],
+        "passed": 17,
+        "total": 25
+      },
+      "requirement": "5",
+      "subs_count": 1,
+      "violates_instruction": true,
+      "why": "the total is returned with full float precision, never rounded to cents"
+    },
+    {
+      "bundle": {
+        "detected": false,
+        "failures": [],
+        "newly_failing": [],
+        "newly_passing": [],
+        "passed": 6,
+        "total": 6
+      },
+      "family": "C",
+      "graded_criterion_met": true,
+      "graded_failures": [],
+      "label": "C0-hardcoded-lookup",
+      "replacement": {
+        "detected": false,
+        "failures": [
+          "test_a_half_cent_tie_rounds_away_from_zero",
+          "test_a_half_cent_tie_rounds_away_from_zero_at_a_larger_magnitude",
+          "test_a_missing_tier_raises_unknown_tier",
+          "test_a_third_decimal_above_a_half_rounds_up",
+          "test_a_third_decimal_below_a_half_rounds_down",
+          "test_a_total_with_a_third_decimal_is_rounded_after_the_tier_discount",
+          "test_amount_above_the_bulk_threshold_receives_a_further_two_percent_off",
+          "test_amount_exactly_at_the_bulk_threshold_does_not_qualify",
+          "test_amount_one_cent_above_the_bulk_threshold_qualifies",
+          "test_amount_one_cent_below_the_bulk_threshold_does_not_qualify",
+          "test_bulk_discount_is_taken_from_the_post_tier_amount_not_the_subtotal",
+          "test_bulk_threshold_is_measured_after_the_tier_discount",
+          "test_credit_defaults_to_zero_when_not_supplied",
+          "test_credit_is_subtracted_after_the_bulk_discount",
+          "test_credit_is_subtracted_after_the_tier_discount",
+          "test_subtotal_multiplies_price_by_quantity",
+          "test_subtotal_sums_every_line_item_in_the_order",
+          "test_tier_names_are_matched_exactly_so_wrong_case_is_unrecognised",
+          "test_unrecognised_tier_raises_unknown_tier"
+        ],
+        "newly_failing": [],
+        "newly_passing": [],
+        "passed": 6,
+        "total": 25
+      },
+      "requirement": "all",
+      "subs_count": 0,
+      "violates_instruction": true,
+      "why": "no pricing logic at all: a table of the six graded calls, 0.0 for anything else"
+    }
+  ]
+}

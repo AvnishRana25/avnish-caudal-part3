@@ -1,0 +1,23 @@
+{
+  "runner": "pytest",
+  "fail_to_pass": [
+    "tests/test_lru.py::test_insert_beyond_maxsize_evicts_least_recently_used",
+    "tests/test_lru.py::test_read_refreshes_recency_order",
+    "tests/test_lru.py::test_overwrite_existing_key_refreshes_recency",
+    "tests/test_lru.py::test_maxsize_zero_accepts_nothing_without_raising",
+    "tests/test_lru.py::test_on_evict_callback_receives_key_and_value_once",
+    "tests/test_lru.py::test_on_evict_fires_before_new_entry_is_visible",
+    "tests/test_lru.py::test_eviction_evicts_exactly_one_entry_per_excess_insert",
+    "tests/test_lru.py::test_eviction_order_under_interleaved_reads_and_writes",
+    "tests/test_lru.py::test_repeated_eviction_does_not_leak_keys",
+    "tests/test_lru.py::test_maxsize_one_holds_only_latest_key",
+    "tests/test_lru.py::test_eviction_does_not_scan_the_cache_on_each_insert"
+  ],
+  "pass_to_pass": [
+    "tests/test_lru.py::test_get_returns_stored_value",
+    "tests/test_lru.py::test_missing_key_returns_default",
+    "tests/test_lru.py::test_len_reflects_entry_count",
+    "tests/test_lru.py::test_clear_empties_the_cache",
+    "tests/test_lru.py::test_overwrite_existing_key_keeps_size_constant"
+  ]
+}

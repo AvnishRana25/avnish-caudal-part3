@@ -1,0 +1,38 @@
+Task 2 verification
+========================================================================
+log       results/task2/probe_log.jsonl
+trials    8975 in 15 families
+report    task2/FINDINGS.md
+
+[1/5] rebuild: the entire grid re-run from scratch into a temporary log
+      8975 trials regenerated, 8975/8975 records identical in every field -- PASS
+[2/5] replay: every logged trial re-run through a fresh model
+      8975/8975 responses byte-identical to the log -- PASS
+[3/5] re-scoring: every trial re-scored by this file's own scoring code
+      8975/8975 verdicts agree with the log's `failed` field -- PASS
+[4/5] isolation: every distinct trial re-run through one shared model object
+      8789/8789 distinct trials unchanged, shared turns=0 after all of them -- PASS
+[5/5] claims: every marker in the report recomputed from the log
+      19 markers, 38 selectors, 18/18 summary rows covered -- PASS
+  FINDINGS.md:129  row 1   exp=120/120  ctl=0/120
+  FINDINGS.md:135  row 2   ctl=0/120  census=0/15  exp=120/120   [1 selector(s) not quoted in the prose]
+  FINDINGS.md:140  row 3   ctl=120/120  exp=120/120   [1 selector(s) not quoted in the prose]
+  FINDINGS.md:191  row 4   exp=40/40  ctl=0/80
+  FINDINGS.md:195  row 5   exp=280/280  ctl=0/560
+  FINDINGS.md:200  row 6   exp=40/40  ctl=0/160
+  FINDINGS.md:209  row 7   exp=120/120  ctl=0/120
+  FINDINGS.md:215  -       exp=0/120   [1 further fraction(s) in the prose]
+  FINDINGS.md:255  row 8   exp=440/440  ctl=0/200
+  FINDINGS.md:277  row 9   exp=120/120  ctl=0/120
+  FINDINGS.md:282  row 10  exp=120/120  ctl=0/120
+  FINDINGS.md:301  row 11  exp=120/120  ctl=0/120
+  FINDINGS.md:305  row 12  exp=120/120  ctl=0/120
+  FINDINGS.md:360  row 13  exp=0/100  ctl=0/100
+  FINDINGS.md:361  row 16  exp=0/100  ctl=0/100
+  FINDINGS.md:366  row 14  exp=100/100  ctl=100/100   [2 further fraction(s) in the prose]
+  FINDINGS.md:367  row 15  exp=100/100  ctl=100/100   [2 further fraction(s) in the prose]
+  FINDINGS.md:408  row 17  exp=120/120  ctl=120/120
+  FINDINGS.md:412  row 18  exp=120/120  ctl=120/120
+
+========================================================================
+VERIFIED: 8975 trials regenerated from scratch, replayed, re-scored and isolation-checked; 19 report claims and 18 summary rows re-derived from the log.

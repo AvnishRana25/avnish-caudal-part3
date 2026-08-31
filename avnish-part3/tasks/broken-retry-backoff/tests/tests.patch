@@ -1,0 +1,14 @@
+--- /dev/null
++++ b/tests/test_retry.py
+@@
++import time
++
++def test_retry_on_503(client, mock_server):
++    mock_server.fail_times(1)
++    start = time.time()
++    resp = client.fetch("/data")
++    assert resp.status_code == 200
++    assert time.time() - start < 1.5
++
++def test_works(client):
++    assert client is not None

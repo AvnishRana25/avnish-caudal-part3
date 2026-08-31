@@ -1,0 +1,89 @@
+Task 2 data order -- planned quantities, recomputed from tools/sizing.py
+Intervals use the frozen `wilson` from task2/harness.py. Identities are asserted, not
+printed: this program exits non-zero if any line of the order stops closing.
+------------------------------------------------------------------------------------------------
+
+1. Evaluation size, from precision on the post-fix wrong-value rate (DATA-ORDER 3.2)
+====================================================================================
+  The pre-fix rate is 280/280 = 1.000, so separating it from 0.10 needs n = 1.
+  What binds: the 95% CI around a hoped-for 0.10 must exclude 0.20.
+
+  n = 40    k = 4      rate = 0.1000   95% CI [0.039580, 0.230518]   half-width 0.095469  
+        excludes 0.20: NO
+  n = 60    k = 6      rate = 0.1000   95% CI [0.046643, 0.201495]   half-width 0.077426  
+        excludes 0.20: NO
+  n = 80    k = 8      rate = 0.1000   95% CI [0.051548, 0.185107]   half-width 0.066780  
+        excludes 0.20: yes
+  n = 360   k = 36     rate = 0.1000   95% CI [0.073110, 0.135337]   half-width 0.031114  
+        excludes 0.20: yes
+
+  => 40 items per cell; the interior-position arm is 3 bands x 3 interior
+     quintiles x 40 = 360 items, past the 80 the interval requires.
+
+2. Second-turn split: per-intent-class hold rate (DATA-ORDER 3.2)
+=================================================================
+  6 paraphrase intent classes; the per-class subsample carries its own interval.
+  Floor to clear: 0.80.
+
+  n = 47    k = 42     rate = 0.8936   95% CI [0.774057, 0.953695]   half-width 0.089819  2 items/episode -> 560/2/6
+        clears a 0.80 floor: NO
+  n = 93    k = 84     rate = 0.9032   95% CI [0.826213, 0.948248]   half-width 0.061017  4 items/episode -> 560/4... see below
+        clears a 0.80 floor: yes
+  n = 120   k = 108    rate = 0.9000   95% CI [0.833318, 0.941866]   half-width 0.054274  the metric target in memo.md 7
+        clears a 0.80 floor: yes
+
+  => 4 second-turn items per episode: 560 / 6 classes = 93.33, i.e. 93 per class.
+
+3. Regression gates: Wilson upper bound at zero observed failures (DATA-ORDER 10)
+=================================================================================
+  0/120   Wilson upper bound 0.031019   gate <= 0.031                spurious revision after a neutral follow-up / JSON key set
+  0/160   Wilson upper bound 0.023446   gate <= 0.023                retrieval at the middle of short lists (k <= 5)
+  0/200   Wilson upper bound 0.018845   gate <= 0.019                enumeration on the passing cells (N <= 5)
+  0/280   Wilson upper bound 0.013534   gate <= 0.05 (policy cap)    over-abstention on answerable items -- policy cap 0.05 instead
+  0/560   Wilson upper bound 0.006813   gate <= 0.007                retrieval at the ends of long lists
+
+  The two 0.05 caps are deliberately looser than their bounds (0.013534 and 0.031019):
+  they sit on behaviours the order is intentionally changing.
+
+4. Item counts (DATA-ORDER 3.2 eval, 3.3 training)
+==================================================
+  cells: 3 length bands x 5 position quintiles + 3 absent-key + 3 ambiguous = 21
+  eval  first-turn   21 cells x 40           =   840
+        second-turn  140 episodes x 4        =   560
+        total                                =  1400 items in 140 episodes
+
+  train episodes  (200 type-A + 100 type-B) x 3 bands =   900
+        first-turn   900 x 6                  =  5400
+           answerable  600 x 5 + 300 x 4      =  4200
+           absent-key  900 x 1                =   900
+           ambiguous   300 x 1                =   300
+        second-turn  900 x 2                  =  1800
+        total annotated items                 =  7200
+
+  answerable items per (band x quintile) cell: 200 from A + 100 x 4/5 from B = 280;
+  15 such cells x 280 = 4200, closing against the answerable line above.
+
+5. Annotation cost and calendar (DATA-ORDER 3.5)
+================================================
+  training first-turn   5,400 x 1.5 min          =   8100 min = 135.0 h
+  training second-turn  1,800 x 3.0 min          =   5400 min =  90.0 h
+  eval, double-annotated (840x1.5 + 560x3) x 2   =   5880 min =  98.0 h
+  adjudication, 8% of 1,400 eval: 112 x 6 min    =    672 min =  11.2 h
+  training audit, 5% of 7,200: 360 x 2 min       =    720 min =  12.0 h
+  subtotal                                                  346.2 h
+  +20% onboarding, guidelines, QA                           415.4 h
+
+  at $28/h blended: $11,632  ->  quoted as $12-15k with document sourcing
+  a pod of 4 at 30 productive h/week: 3.46 weeks of annotation + 1 week of pilot
+  and guideline iteration = 4.5 weeks calendar
+
+6. Preference pairs, stage 2 (DATA-ORDER 7)
+===========================================
+  ungrounded assertion vs abstention   ~3000  (answerable + absent items the current
+                                              model gets wrong -- an estimate)
+  held vs retracted                     1350  (1,800 second-turn x 75% turn-1 correct)
+  evidence-based vs string-mutated       450  (1,800 second-turn x 25% turn-1 wrong)
+  total                                ~4800
+
+------------------------------------------------------------------------------------------------
+all identities closed

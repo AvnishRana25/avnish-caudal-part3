@@ -1,0 +1,10 @@
+$ ./run.sh after   [re-implemented: stage under $TMPDIR, runner task3/_exec_suite.py]
+suite=bundle  version=after  stage=<STAGE>  PYTHONPATH=<STAGE>
+PASS          tests/test_pricing.py::test_bronze_tier_gets_no_discount
+PASS          tests/test_pricing.py::test_silver_tier_gets_five_percent_off
+PASS          tests/test_pricing.py::test_gold_tier_gets_ten_percent_off
+PASS          tests/test_pricing.py::test_bulk_discount_applies_at_ten_thousand
+PASS          tests/test_pricing.py::test_total_is_rounded_to_two_places
+PASS          tests/test_pricing.py::test_discount_works
+-- after/bundle: 6 passed, 0 failed, 0 error, 0 skipped (runner=pytest-shim)
+--- bundle/after: exit code 0 ---

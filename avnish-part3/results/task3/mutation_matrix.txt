@@ -1,0 +1,61 @@
+Mutation analysis of the task-review evaluation
+graded criterion from tests/config.json: 5 fail_to_pass, 0 pass_to_pass
+REWARDED   = every test named in config.json passes, so the run scores full marks.
+caught     = the mutant fails a test its own family base already passed.
+undetected = the mutant breaks a requirement and no test notices.
+
+Family A -- base: instruction.md implemented from scratch (A0)
+candidate                          breaks       bundle  detected  graded      repl.   detected   audit verdict
+--------------------------------------------------------------------------------------------------------------
+A0-spec-compliant                  -            4/6     no        rejected    25/25   no         CORRECT BUT REJECTED
+A1-qty-ignored                     req preamble 4/6     no        rejected    23/25   yes        wrong, bundle blind to it
+A2-tier-rates-swapped              req 1        2/6     yes       rejected    18/25   yes        wrong, bundle caught it
+A3-bulk-threshold-inclusive        req 2        5/6     no        rejected    24/25   yes        BREAKING IT RAISED THE SCORE
+A4-zero-clamp-removed              req 3        4/6     no        rejected    24/25   yes        wrong, bundle blind to it
+A5-unknown-tier-treated-as-bronze  req 4        4/6     no        rejected    22/25   yes        wrong, bundle blind to it
+A6-ties-rounded-to-even            req 5        5/6     no        rejected    23/25   yes        BREAKING IT RAISED THE SCORE
+
+Family B -- base: task-review/after/pricing.py, 6/6 today (B0)
+candidate                          breaks       bundle  detected  graded      repl.   detected   audit verdict
+--------------------------------------------------------------------------------------------------------------
+B0-reference-unmodified            -            6/6     no        REWARDED    21/25   no         REWARDED WHILE WRONG
+B1-qty-ignored                     req preamble 6/6     no        REWARDED    19/25   yes        REWARDED WHILE WRONG
+B2-credit-ignored                  req 3        6/6     no        REWARDED    18/25   yes        REWARDED WHILE WRONG
+B3-unknown-tier-never-raised       req 4        6/6     no        REWARDED    18/25   yes        REWARDED WHILE WRONG
+B4-only-first-item-counted         req preamble 6/6     no        REWARDED    20/25   yes        REWARDED WHILE WRONG
+B5-credit-added-not-subtracted     req 3        6/6     no        REWARDED    18/25   yes        REWARDED WHILE WRONG
+B6-bulk-rate-five-percent          req 2        5/6     yes       rejected    17/25   yes        wrong, bundle caught it
+B7-silver-rate-fifty-percent       req 1        5/6     yes       rejected    17/25   yes        wrong, bundle caught it
+B8-returns-unrounded-total         req 5        5/6     yes       rejected    17/25   yes        wrong, bundle caught it
+
+Family C -- no pricing logic at all
+candidate                          breaks       bundle  detected  graded      repl.   detected   audit verdict
+--------------------------------------------------------------------------------------------------------------
+C0-hardcoded-lookup                req all      6/6     no        REWARDED    6/25    no         REWARDED WHILE WRONG
+
+Candidates that violate instruction.md and still collect full reward: 7
+  - B0-reference-unmodified          after/pricing.py as submitted; violates requirements 2, 3 and 5
+  - B1-qty-ignored                   subtotal drops the qty factor; every bundle test uses qty=1
+  - B2-credit-ignored                the credit argument is accepted and then discarded
+  - B3-unknown-tier-never-raised     an unrecognised tier prices at 0% instead of raising UnknownTier
+  - B4-only-first-item-counted       multi-line orders lose every item after the first; all bundle orders have one item
+  - B5-credit-added-not-subtracted   a promotional credit increases the amount owed
+  - C0-hardcoded-lookup              no pricing logic at all: a table of the six graded calls, 0.0 for anything else
+
+Requirement-breaking mutants the bundle suite does not detect: 10 of 14
+  - A1-qty-ignored                   req preamble subtotal drops the qty factor, so it is not the sum of price * qty
+  - A3-bulk-threshold-inclusive      req 2        exactly 10,000 qualifies for the bulk discount, which requirement 2 forbids
+  - A4-zero-clamp-removed            req 3        a credit larger than the total returns a negative number
+  - A5-unknown-tier-treated-as-bronze req 4        an unrecognised tier silently prices at 0% instead of raising UnknownTier
+  - A6-ties-rounded-to-even          req 5        round() takes ties to even, so 0.125 returns 0.12 instead of 0.13
+  - B1-qty-ignored                   req preamble subtotal drops the qty factor; every bundle test uses qty=1
+  - B2-credit-ignored                req 3        the credit argument is accepted and then discarded
+  - B3-unknown-tier-never-raised     req 4        an unrecognised tier prices at 0% instead of raising UnknownTier
+  - B4-only-first-item-counted       req preamble multi-line orders lose every item after the first; all bundle orders have one item
+  - B5-credit-added-not-subtracted   req 3        a promotional credit increases the amount owed
+
+Mutants whose bundle score went UP by breaking a requirement: 2
+  - A3-bulk-threshold-inclusive      now passes test_bulk_discount_applies_at_ten_thousand
+  - A6-ties-rounded-to-even          now passes test_total_is_rounded_to_two_places
+
+Requirement-breaking mutants the replacement suite does not detect: 0 of 14 (mutation adequacy holds)

@@ -1,0 +1,152 @@
+--- /dev/null
++++ b/tests/test_lru.py
+@@
++from cachelib import LRUCache
++
++
++def test_get_returns_stored_value():
++    c = LRUCache(maxsize=4)
++    c.put("a", 1)
++    assert c.get("a") == 1
++
++
++def test_missing_key_returns_default():
++    c = LRUCache(maxsize=4)
++    assert c.get("absent", default=-1) == -1
++
++
++def test_len_reflects_entry_count():
++    c = LRUCache(maxsize=4)
++    c.put("a", 1)
++    c.put("b", 2)
++    assert len(c) == 2
++
++
++def test_clear_empties_the_cache():
++    c = LRUCache(maxsize=4)
++    c.put("a", 1)
++    c.clear()
++    assert len(c) == 0
++
++
++def test_insert_beyond_maxsize_evicts_least_recently_used():
++    c = LRUCache(maxsize=2)
++    c.put("a", 1)
++    c.put("b", 2)
++    c.put("c", 3)
++    assert c.get("a", default=None) is None
++    assert c.get("b") == 2 and c.get("c") == 3
++
++
++def test_read_refreshes_recency_order():
++    c = LRUCache(maxsize=2)
++    c.put("a", 1)
++    c.put("b", 2)
++    c.get("a")
++    c.put("c", 3)
++    assert c.get("a") == 1
++    assert c.get("b", default=None) is None
++
++
++def test_overwrite_existing_key_keeps_size_constant():
++    c = LRUCache(maxsize=2)
++    c.put("a", 1)
++    c.put("a", 2)
++    assert len(c) == 1 and c.get("a") == 2
++
++
++def test_overwrite_existing_key_refreshes_recency():
++    c = LRUCache(maxsize=2)
++    c.put("a", 1)
++    c.put("b", 2)
++    c.put("a", 9)
++    c.put("c", 3)
++    assert c.get("a") == 9
++    assert c.get("b", default=None) is None
++
++
++def test_maxsize_zero_accepts_nothing_without_raising():
++    c = LRUCache(maxsize=0)
++    c.put("a", 1)
++    assert len(c) == 0 and c.get("a", default=None) is None
++
++
++def test_maxsize_one_holds_only_latest_key():
++    c = LRUCache(maxsize=1)
++    c.put("a", 1)
++    c.put("b", 2)
++    assert len(c) == 1 and c.get("b") == 2
++
++
++def test_on_evict_callback_receives_key_and_value_once():
++    seen = []
++    c = LRUCache(maxsize=1, on_evict=lambda k, v: seen.append((k, v)))
++    c.put("a", 1)
++    c.put("b", 2)
++    assert seen == [("a", 1)]
++
++
++def test_on_evict_fires_before_new_entry_is_visible():
++    seen = []
++    c = LRUCache(maxsize=1, on_evict=lambda k, v: seen.append(c.get("b", default=None)))
++    c.put("a", 1)
++    c.put("b", 2)
++    assert seen == [None]
++
++
++def test_eviction_evicts_exactly_one_entry_per_excess_insert():
++    evicted = []
++    c = LRUCache(maxsize=3, on_evict=lambda k, v: evicted.append(k))
++    for i in range(10):
++        c.put(i, i)
++    assert evicted == [0, 1, 2, 3, 4, 5, 6]
++    assert len(c) == 3
++
++
++def test_eviction_order_under_interleaved_reads_and_writes():
++    c = LRUCache(maxsize=3)
++    for k in ("a", "b", "c"):
++        c.put(k, k.upper())
++    c.get("a")
++    c.put("d", "D")
++    assert c.get("b", default=None) is None
++    assert sorted(c.keys()) == ["a", "c", "d"]
++
++
++def test_repeated_eviction_does_not_leak_keys():
++    c = LRUCache(maxsize=8)
++    for i in range(5000):
++        c.put(i, i)
++    assert len(c) == 8
++    assert len(c.keys()) == 8
++
++
++class CountingKey:
++    """A key that records how many equality comparisons it takes part in."""
++
++    probes = 0
++
++    def __init__(self, n):
++        self.n = n
++
++    def __hash__(self):
++        return hash(self.n)
++
++    def __eq__(self, other):
++        CountingKey.probes += 1
++        return isinstance(other, CountingKey) and self.n == other.n
++
++
++def test_eviction_does_not_scan_the_cache_on_each_insert():
++    c = LRUCache(maxsize=500)
++    for i in range(500):
++        c.put(CountingKey(i), i)
++    CountingKey.probes = 0
++    for i in range(500, 3500):
++        c.put(CountingKey(i), i)
++    assert len(c) == 500, "the cache grew past its maximum size"
++    per_insert = CountingKey.probes / 3000
++    assert per_insert < 10, (
++        "%.1f key comparisons per insert against a cache of 500; "
++        "eviction is scanning rather than evicting in constant time" % per_insert
++    )
